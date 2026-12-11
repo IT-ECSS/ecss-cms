@@ -204,7 +204,15 @@ class CourseDetailsSection extends Component {
               >
                 PayNow
               </button>
-              {/* NSA: Conditionally render SkillsFuture. Marriage Prep: always show. Paid Talks: exclude SkillsFuture. */}
+              <button
+                type="button"
+                className={`payment-button ${selectedPayment === 'SkillsFuture' ? 'payment-button--selected' : ''}`}
+                onClick={() => this.handlePaymentChange({ target: { value: 'SkillsFuture' } })}
+              >
+                SkillsFuture
+              </button>
+              {/*
+              NSA: Conditionally render SkillsFuture. Marriage Prep: always show. Paid Talks: exclude SkillsFuture.
               {(
                 isNSA && (
                   // SkillsFuture not available for Community Ukulele Level 2 per request
@@ -224,6 +232,7 @@ class CourseDetailsSection extends Component {
                   SkillsFuture
                 </button>
               ) : null}
+              */}
             </div>
             {/* Display error message if no payment option is selected, paymentTouched is true, and courseType is NSA, Marriage Prep, or paid Talks */}
             {(isNSA || isMarriagePrep || isPaidTalks) && !selectedPayment && paymentTouched && (
