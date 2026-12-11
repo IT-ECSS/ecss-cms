@@ -18,7 +18,7 @@ class QRCodeGenerator {
             const buffer = await QRCode.toBuffer(this.text, this.options);
 
             // Save the buffer to a JPG file
-            const filename = `汉语拼音中级班 – 中文 Hanyu Pinyin – Intermediate (CT Hub).jpg`; //
+            const filename = `汉语拼音中级班 – 中文 Hanyu Pinyin – Intermediate (CT Hub).jpg`;
             fs.writeFileSync(filename, buffer);
             console.log(`QR code generated and saved as ${filename}`);
         } catch (error) {
